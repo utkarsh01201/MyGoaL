@@ -38,6 +38,11 @@ const upsertUserFromFirebase = async (decodedToken) => {
     });
     await user.save();
   } else {
+    // Ensure displayName is never empty
+    if (!user.displayName) {
+      user.displayName = name || email?.split('@')[0] || phone_number || 'Anonymous User';
+    }
+
     // Update fields if they changed
     if (email && !user.email) user.email = email;
     if (phone_number && !user.phone) user.phone = phone_number;
@@ -46,6 +51,12 @@ const upsertUserFromFirebase = async (decodedToken) => {
       user.authProviders.push(normalizedProvider);
     }
     if (uid && !user.firebaseUid) user.firebaseUid = uid;
+    
+    // Explicitly set displayName again if it's still empty string
+    if (!user.displayName || user.displayName.trim() === '') {
+      user.displayName = 'Anonymous User';
+    }
+
     await user.save();
   }
   return user;
