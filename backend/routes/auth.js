@@ -65,6 +65,7 @@ router.post('/firebase', async (req, res) => {
       return res.status(401).json({ message: 'Invalid or expired Firebase token.', detail: err.message });
     }
 
+    console.log('Decoded Firebase Token UID:', decodedToken.uid);
     const user = await upsertUserFromFirebase(decodedToken);
 
     const token = jwt.sign({ id: user._id }, JWT_SECRET, { expiresIn: '30d' });

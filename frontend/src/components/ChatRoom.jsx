@@ -7,7 +7,7 @@ import {
   Sticker, ChevronLeft, Info, Activity, Wand2
 } from 'lucide-react';
 
-const SOCKET_URL = 'http://localhost:5000'; // Fallback for dev
+const SOCKET_URL = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : window.location.origin);
 
 const ChatRoom = ({ nickname }) => {
   const { roomId } = useParams();
